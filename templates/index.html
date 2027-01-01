@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Foodie - Online Food Ordering</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>🍔 Foodie</h1>
+        <div>
+            <a href="/cart">🛒 Cart ({{ cart_count }})</a> |
+            <a href="/orders">My Orders</a> |
+            <a href="/admin">Admin</a>
+        </div>
+    </header>
+
+    <h2 style="text-align:center;">Our Menu</h2>
+    <div class="menu">
+        {% for food in foods %}
+        <div class="card">
+            <img src="{{ food['image'] }}" alt="{{ food['name'] }}">
+            <h3>{{ food['name'] }}</h3>
+            <p>{{ food['category'] }}</p>
+            <p><b>₹{{ food['price'] }}</b></p>
+            <a href="/add_to_cart/{{ food['id'] }}" class="btn">Add to Cart</a>
+        </div>
+        {% endfor %}
+    </div>
+</body>
+</html>
