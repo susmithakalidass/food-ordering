@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head><title>Cart</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+    <header><h1>🛒 Your Cart</h1><a href="/">← Back to Menu</a></header>
+
+    {% if checkout %}
+        <h2 style="text-align:center;">Checkout - Total: ₹{{ total }}</h2>
+        <form action="/checkout" method="POST" style="max-width:400px;margin:auto;">
+            <input type="text" name="name" placeholder="Your Name" required><br><br>
+            <input type="text" name="phone" placeholder="Phone Number" required><br><br>
+            <textarea name="address" placeholder="Delivery Address" required></textarea><br><br>
+            <button type="submit" class="btn">Place Order</button>
+        </form>
+    {% else %}
+        {% if items %}
+            <table border="1" cellpadding="10" style="margin:20px auto; background:white;">
+                <tr><th>Food</th><th>Price</th><th>Qty</th><th>Subtotal</th><th>Action</th></tr>
+                {% for item in items %}
+                <tr>
+                    <td>{{ item.food['name'] }}</td>
+                    <td>₹{{ item.food['price'] }}</td>
+                    <td>{{ item.qty }}</td>
+                    <td>₹{{ item.subtotal }}</td>
+                    <td><a href="/remove/{{ item.food['id'] }}">Remove</a></td>
+                </tr>
+                {% endfor %}
+            </table>
+            <h3 style="text-align:center;">Total: ₹{{ total }}</h3>
+            <div style="text-align:center;"><a href="/checkout" class="btn">Proceed to Checkout</a></div>
+        {% else %}
+            <p style="text-align:center;">Cart is empty. <a href="/">Go to Menu</a></p>
+        {% endif %}
+    {% endif %}
+</body>
+</html>
